@@ -10,13 +10,14 @@ import { initHero, heroIntro } from "./hero.js";
 import { initHatch } from "./hatch.js";
 import { initCursor } from "./cursor.js";
 import { initCountdowns } from "./countdown.js";
-import { initEyes, initStoryText } from "./eyes.js";
-import { initAssemble } from "./assemble.js";
+import { initStoryText } from "./eyes.js";
+import { initRevealsPlus } from "./reveals.js";
 import { initBox } from "./box.js";
 import { initStickers } from "./stickers.js";
 import { initGoal } from "./egg-meter.js";
 import { initPreorder } from "./preorder.js";
 import { initPlay } from "./play.js";
+import { initDreamy } from "./dreamy.js";
 import { qs, qsa, reducedMotion, formatPrice, dur, ease } from "./utils.js";
 
 /* ---------- 1. Données de campagne -> DOM (data-bind) ---------- */
@@ -84,6 +85,7 @@ function initBackground() {
     layers[active].classList.remove("is-active");
     layers[name].classList.add("is-active");
     active = name;
+    document.documentElement.dataset.sky = name; // le ciel s'adapte (discret la nuit)
   };
   qsa("[data-bg]").forEach((section) => {
     // une ligne au milieu de l'écran : la section qui la traverse donne la couleur
@@ -206,21 +208,21 @@ initSmooth();
 initPreloader();
 initAnchors();
 initBackground();
+initDreamy();
 initHeader();
 initSound();
 initCountdowns();
 initReveals();
 initHero();
 initHatch();
-initEyes();
 initStoryText();
-initAssemble();
 initBox();
 initStickers();
 initGoal();
 initPlay();
 initFaq();
 initPreorder();
+initRevealsPlus(); // après initGoal : les paliers générés existent déjà
 initCursor();
 initPreorderTriggers();
 preloaderDone.then(heroIntro);

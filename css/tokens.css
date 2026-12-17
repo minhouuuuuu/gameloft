@@ -5,9 +5,10 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "Fraunces";
-  src: url("../assets/fonts/fraunces-var-latin.woff2") format("woff2");
-  font-weight: 300 900;
+  font-family: "Fredoka";
+  src: url("../assets/fonts/fredoka-var-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-stretch: 75% 125%;
   font-style: normal;
   font-display: swap;
 }
@@ -38,8 +39,14 @@
   --c-cream: #FFF8EE;      /* fond */
   --c-ink: #3A0E1E;        /* Cocoa Berry : texte (15.8:1 sur crème, 6.5:1 sur rose) */
   --c-ink-2: #6E2440;      /* texte secondaire (≥ 6.2:1 sur crème/blush/butter/peach ; pas sur rose) */
-  --c-cta: #B5174F;        /* Raspberry Deep : boutons (blanc dessus = 6.56:1) */
-  --c-cta-press: #9E1446;  /* survol/pression (blanc dessus = 7.95:1) */
+  --c-hot: #EC3C96;        /* rose vif de la présentation : gros titres sur crème (3.5:1, texte large uniquement) */
+  --c-hot-ink: #C2186F;    /* même rose, assombri pour le petit texte (5.4:1 sur crème) */
+  --c-cta: #C2186F;        /* boutons, magenta de l'équipe (blanc dessus = 5.6:1) */
+  --c-cta-press: #A3125C;  /* survol/pression (blanc dessus = 7.3:1) */
+  /* dégradé des slides de l'équipe : magenta en bas à gauche, crème pêche en haut à droite.
+     Encre lisible partout (≥ 5:1 au plus foncé) */
+  --grad-pink: linear-gradient(35deg, #F0459F 0%, #F58AB9 42%, #FCCFD6 76%, #FFF1E2 100%);
+  --grad-soft: linear-gradient(35deg, #F7A6C6 0%, #FBCBD3 45%, #FFE6D8 100%);
   --c-gold: #D9B24C;       /* Glitter Gold : déco (8.3:1 sur nuit) */
   --c-gold-ink: #8A5A00;   /* or lisible sur clair (5.6:1 sur crème) */
   --c-white: #FFFFFF;
@@ -62,11 +69,11 @@
   --c-shadow: 58 14 30;
 
   /* --- Typo --- */
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
+  --font-display: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; /* typo de la présentation de l'équipe */
   --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-badge: "Bagel Fat One", "Fraunces", ui-rounded, sans-serif;
-  --display-axes: "SOFT" 100, "WONK" 0;
-  --display-axes-wonk: "SOFT" 100, "WONK" 1;
+  --font-badge: "Bagel Fat One", "Fredoka", ui-rounded, sans-serif;
+  --display-axes: "wdth" 100;
+  --display-axes-wonk: "wdth" 100;
 
   --fs-hero: clamp(4.25rem, 10.6vw, 12.5rem);
   --fs-h2: clamp(2.75rem, 7.4vw, 8rem);

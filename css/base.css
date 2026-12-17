@@ -66,10 +66,9 @@ html.lenis, html.lenis body { height: auto; }
 .display {
   font-family: var(--font-display);
   font-variation-settings: var(--display-axes);
-  font-optical-sizing: auto;
-  font-weight: 620;
+  font-weight: 650;
   line-height: var(--lh-tight);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .h2 { font-size: var(--fs-h2); }
@@ -155,11 +154,10 @@ html.lenis, html.lenis body { height: auto; }
 .bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-bg) var(--ease-fill); }
 .bg-layer.is-active { opacity: 1; }
 .bg-layer[data-layer="cream"] { background: var(--c-cream); }
-.bg-layer[data-layer="blush"] { background: var(--c-blush); }
-.bg-layer[data-layer="butter"] { background: var(--c-butter); }
-.bg-layer[data-layer="peach"] { background: var(--c-peach); }
+.bg-layer[data-layer="blush"] { background: var(--grad-pink); }
+.bg-layer[data-layer="peach"] { background: var(--grad-soft); }
 .bg-layer[data-layer="night"] { background: var(--c-night); }
-.bg-layer[data-layer="rose"] { background: var(--c-rose); }
+.bg-layer[data-layer="rose"] { background: var(--grad-pink); }
 html:not(.js) .bg-stage { display: none; }
 
 /* Thème nuit : rôles inversés */
@@ -177,6 +175,13 @@ html:not(.js) .bg-stage { display: none; }
 .w { display: inline-block; overflow: clip; vertical-align: top; padding: 0.06em 0.02em 0.14em; margin: -0.06em -0.02em -0.14em; }
 .w__i { display: inline-block; }
 html.js:not(.reveal-fallback) [data-reveal="lines"]:not(.is-split) { opacity: 0; }
+
+/* Révélations déclarées en HTML (js/reveals.js) : cachées jusqu'à ce que le JS ait posé leur état de départ */
+html.js:not(.reveal-fallback) [data-rv]:not(.rv-ready),
+html.js:not(.reveal-fallback) [data-rv-stagger]:not([data-rv-items]):not(.rv-ready) > * { opacity: 0; }
+.rv-w { display: inline-block; white-space: nowrap; vertical-align: top; }
+.rv-w--mask { overflow: clip; padding: 0.08em 0.03em 0.16em; margin: -0.08em -0.03em -0.16em; }
+.rv-u { display: inline-block; }
 
 /* ==========================================================================
    COMPOSANTS GLOBAUX
@@ -273,3 +278,29 @@ html.cursor-on-night .cursor__label span { color: var(--c-ink); background: var(
   *, *::before, *::after { scroll-behavior: auto !important; }
   .preloader__egg { animation: none; }
 }
+
+/* ==========================================================================
+   Ciel rêveur : nuages qui dérivent derrière tout le site.
+   Les plus lointains sont flous et pâles (profondeur de champ), les proches nets.
+   ========================================================================== */
+.sky { position: absolute; inset: 0; overflow: clip; transition: opacity var(--dur-bg) var(--ease-fill); }
+.sky__cloud { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 240 / 96; will-change: transform; }
+/* même silhouette partout ; le ciel en aplat clair et discret, sur les bords pour ne jamais passer sous le texte */
+.sky__cloud svg, .hero__clouds svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.sky__cloud svg { fill: rgb(255 255 255 / 0.5); animation: cloud-drift var(--drift) ease-in-out infinite alternate; }
+.sky__cloud:nth-child(even) svg { animation-direction: alternate-reverse; }
+@keyframes cloud-drift { from { transform: translateX(-2vw); } to { transform: translateX(2vw); } }
+html[data-sky="cream"] .sky__cloud svg, html:not([data-sky]) .sky__cloud svg { fill: rgb(240 183 202 / 0.28); }
+html[data-sky="night"] .sky { opacity: 0.12; }
+html:not(.js) .sky { display: none; }
+@media (prefers-reduced-motion: reduce) { .sky__cloud svg { animation: none; } }
+
+
+/* Filet d'annotation de la présentation : trait rose fin terminé par un point */
+.callout-line { position: relative; border-top: 1.5px solid var(--c-hot) !important; }
+.callout-line::before {
+  content: ""; position: absolute; left: -1px; top: -4.75px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--c-hot);
+}
+/* Sur les fonds dégradés, le texte secondaire reste en encre pleine (le rose foncé n'y est pas lisible) */
+.story, .play, .site-footer, .boxs { --c-text-2: var(--c-ink); }

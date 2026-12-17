@@ -26,11 +26,11 @@
 - [ ] Brancher un vrai backend à la place de `js/store.js` (garder `getCount` / `addPreorder` / `subscribe`)
 - [ ] Remplacer les liens stores `#` dans `CAMPAIGN.stores`
 - [ ] Image Open Graph dédiée 1200×630 (aujourd'hui : rendu du dragon)
-- [ ] Figurine (section « Piece by piece ») : positions des fragments (`--l --t --w` dans index.html) calées à l'œil, à ajuster si l'équipe fournit les coordonnées exactes
 - [ ] Images responsives (`srcset`) quand les rendus HD arriveront ; `cwebp` est dispo pour générer les tailles
 
 ## Paramètres de test (URL)
 
 - `?reset` : remet le compteur démo à la valeur de départ
 - `?count=749` : force le compteur
+- `?intro` : rejoue le préchargeur (sinon il ne s'affiche qu'une fois par session)
 - `?now=2027-02-14T23:59:30-08:00` : simule une autre date (compte à rebours, campagne terminée)

@@ -2,7 +2,7 @@
 // Relâché trop tôt : retour en spring. Complété : l'œuf se fend, des cœurs jaillissent, le dragon saute, un toast propose de précommander.
 // Souris / tactile (long-press + vibration) / clavier (Espace maintenu).
 import { animate, frame, cancelFrame } from "motion";
-import { qs, dur, ease, spring, reducedMotion, token } from "./utils.js";
+import { qs, qsa, dur, ease, spring, reducedMotion, token } from "./utils.js";
 import { play } from "./sound.js";
 import { toast } from "./toast.js";
 
@@ -103,7 +103,15 @@ export function initHatch() {
     shake.s = 1;
     render();
 
-    if (first) animate(hint, { opacity: 0 }, { duration: dur("--dur-quick") });
+    if (first) {
+      animate(hint, { opacity: 0 }, { duration: dur("--dur-quick") });
+      // la silhouette rose réapparaît derrière le dragon, comme la coquille qu'il laisse
+      animate(qs(".hero__egg-wrap"), { opacity: [0, 1] }, { duration: dur("--dur-slow"), delay: 0.25 });
+      // les battants de la porte du paradis s'ouvrent derrière elle
+      const doors = qsa(".gate__door");
+      if (reducedMotion) doors.forEach((d) => { d.style.transform = "scaleX(0.14)"; });
+      else animate(doors, { transform: ["scaleX(1)", "scaleX(0.14)"] }, { duration: dur("--dur-slow") * 1.4, ease: ease("--ease-out"), delay: 0.55 });
+    }
 
     if (reducedMotion) {
       await animate([top, bottom], { opacity: 0 }, { duration: dur("--dur-base") });
