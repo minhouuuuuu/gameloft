@@ -1,7 +1,6 @@
 // Header sticky : se cache au scroll vers le bas, revient au scroll vers le haut.
 // Mini-œuf de progression + menu mobile.
 import { animate } from "motion";
-import { CAMPAIGN } from "./config.js";
 import * as store from "./store.js";
 import { onScroll, stopScroll, startScroll, scrollToTarget } from "./smooth.js";
 import { qs, qsa, reducedMotion, spring } from "./utils.js";
@@ -23,12 +22,30 @@ export function initHeader() {
     header.classList.toggle("is-hidden", h);
   };
   onScroll(({ y, direction }) => {
-    if (menuOpen || header.contains(document.activeElement)) return setHidden(false);
+    if (menuOpen || header.contains(document.activeElement) || document.documentElement.classList.contains("drawer-open")) return setHidden(false);
     if (y < 140) return setHidden(false);
     if (direction === 1) setHidden(true);
     else if (direction === -1) setHidden(false);
   });
   header.addEventListener("focusin", () => setHidden(false));
+
+  // --- Barre mobile : apparaît une fois les CTA du hero dépassés, s'efface sur le footer ---
+  const bar = qs("[data-mobile-bar]");
+  const heroBuy = qs(".hero__buy");
+  const footer = qs(".site-footer");
+  const small = matchMedia("(max-width: 767px)");
+  let barOn = false;
+  const updateBar = () => {
+    const show = small.matches && heroBuy.getBoundingClientRect().bottom < 0 && footer.getBoundingClientRect().top > innerHeight * 0.85;
+    if (show === barOn) return;
+    barOn = show;
+    bar.classList.toggle("is-visible", show);
+    bar.inert = !show;
+    document.documentElement.classList.toggle("has-mobile-bar", show);
+  };
+  onScroll(updateBar);
+  small.addEventListener("change", updateBar);
+  updateBar();
 
   // --- Mini-œuf(s) de progression (header, puis barre mobile) ---
   const fills = qsa("[data-egg-fill]");
@@ -58,13 +75,7 @@ export function initHeader() {
     }
   });
 
-  // Libellé accessible complet du chip
-  const labelChip = () =>
-    qsa("[data-nest-chip]").forEach((chip) =>
-      chip.setAttribute("aria-label", `${store.getCount()} of ${CAMPAIGN.target} pre-orders so far. See the goal.`)
-    );
-  labelChip();
-  store.subscribe(labelChip);
+  // Libellé accessible : le texte visible du chip + des compléments visually-hidden (index.html)
 
   // --- Menu mobile ---
   const toggle = qs("[data-menu-toggle]");
@@ -111,7 +122,7 @@ export function initHeader() {
 /** Navigation vers une ancre, puis focus pour les lecteurs d'écran */
 export function goTo(el) {
   if (!el) return;
-  // le décalage du header vient de scroll-padding-top (base.css), lu par Lenis comme par le scroll natif
+  // le décalage du header vient de scroll-margin-top (base.css), lu par Lenis comme par le scroll natif
   scrollToTarget(el.id === "top" ? 0 : el);
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });

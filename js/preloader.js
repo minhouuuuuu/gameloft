@@ -57,7 +57,7 @@ export function initPreloader() {
     shown = lerp(shown, target, 0.18);
     if (target === 1 && shown > 0.985) shown = 1;
     ring.style.strokeDashoffset = String(1 - shown);
-    pct.textContent = String(Math.round(shown * 100));
+    if (pct) pct.textContent = String(Math.round(shown * 100));
     if (shown === 1 && !finishing) {
       finishing = true;
       cancelFrame(tick);
@@ -84,7 +84,7 @@ async function crack(root) {
   egg.style.animation = "none";
   // petite secousse, puis fente
   await animate(egg, { transform: ["rotate(0deg)", "rotate(-9deg)", "rotate(7deg)", "rotate(0deg) scale(1.05)"] }, { duration: dur("--dur-crack") });
-  animate(qsa(".preloader__ring, .preloader__pct", root), { opacity: 0 }, { duration: dur("--dur-quick") });
+  animate(qsa(".preloader__ring", root), { opacity: 0 }, { duration: dur("--dur-quick") });
   animate(halfTop, { transform: "translate(8%, -120%) rotate(18deg)", opacity: 0 }, { duration: dur("--dur-open") * 0.8, ease: ease("--ease-out") });
   animate(halfBottom, { transform: "translateY(60%)", opacity: 0 }, { duration: dur("--dur-open") * 0.66, ease: ease("--ease-out") });
 

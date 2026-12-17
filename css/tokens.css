@@ -50,12 +50,12 @@
   --c-night-text: #FFF8EE;
   --c-night-text-2: #F0B7CA;
   --c-night-accent: #EE7EB0;  /* 6.5:1 sur nuit */
+  --c-paper: #FFFFFF;         /* planche de stickers */
 
   /* --- Rôles --- */
   --c-bg: var(--c-cream);
   --c-text: var(--c-ink);
   --c-text-2: var(--c-ink-2);
-  --c-accent-text: var(--c-cta);   /* mots en accent dans les titres (6.2:1 sur crème) */
   --c-line: rgb(58 14 30 / 0.16);
   --c-focus: var(--c-ink);
   --c-focus-halo: var(--c-cream);
@@ -68,7 +68,7 @@
   --display-axes: "SOFT" 100, "WONK" 0;
   --display-axes-wonk: "SOFT" 100, "WONK" 1;
 
-  --fs-hero: clamp(4.25rem, 14.5vw, 16rem);
+  --fs-hero: clamp(4.25rem, 10.6vw, 12.5rem);
   --fs-h2: clamp(2.75rem, 7.4vw, 8rem);
   --fs-h3: clamp(1.5rem, 2.4vw, 2.25rem);
   --fs-number: clamp(3.5rem, 9vw, 9rem);
@@ -87,13 +87,10 @@
   --wrap-max: 1680px;
   --section-pad: clamp(96px, 12vw, 200px);
   --header-h: 64px;
-  --header-top: 16px;
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 32px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
-  --shadow-soft: 0 24px 60px -28px rgb(var(--c-shadow) / 0.45);
-  --shadow-lift: 0 40px 80px -30px rgb(var(--c-shadow) / 0.5);
 
   /* --- Mouvement --- */
   --dur-instant: 120ms;
@@ -132,10 +129,7 @@
 }
 
 @media (max-width: 767px) {
-  :root {
-    --header-h: 56px;
-    --header-top: 10px;
-  }
+  :root { --header-h: 56px; --mobile-bar-h: 68px; }
 }
 
 /* Mouvement réduit : fondus courts partout */

@@ -9,14 +9,12 @@ import { qs, qsa, dur, ease, spring, lerp, reducedMotion, finePointer } from "./
 export function heroIntro() {
   const intro = qsa("[data-hero-intro]");
   const stage = qs("[data-hero-stage]");
-  const dragon = qs("[data-hero-dragon]");
   const hatch = qs("[data-hatch]");
   if (reducedMotion) {
     animate([...intro, stage], { opacity: [0, 1] }, { duration: dur("--dur-base") });
     return;
   }
   animate(stage, { opacity: [0, 1] }, { duration: dur("--dur-base") });
-  animate(dragon, { transform: ["translateY(14%) scale(0.86)", "translateY(0%) scale(1)"] }, { ...spring("soft"), delay: 0.1 });
   animate(hatch, { transform: ["translateY(40px)", "translateY(0px)"], opacity: [0, 1] }, { ...spring("pop"), delay: 0.45 });
   animate(intro, { opacity: [0, 1], transform: ["translateY(24px)", "translateY(0px)"] }, {
     duration: dur("--dur-slow"), ease: ease("--ease-out"), delay: stagger(0.08, { startDelay: 0.25 }),

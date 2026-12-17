@@ -7,21 +7,27 @@
 | `dml-logo` | Header (`.ph--logo`) | Logo officiel Dragon Mania Legends (SVG de préférence, version sur fond clair) |
 | `hearts-egg` HD | Hero (Hold to hatch), préchargeur | L'œuf fourni fait 205×219 px, il est flou sur écran Retina : il faut au moins 600 px de haut (PNG/WebP transparent) |
 | `hearts-egg` fendu (optionnel) | Hold to hatch, préchargeur | Aujourd'hui la fente est simulée (deux moitiés découpées en zigzag). Une coquille cassée dessinée par l'équipe serait plus fidèle |
-| `hearts-dragon` HD | Hero | Le rendu fait 605×800 et s'affiche jusqu'à ~600×800 px CSS : il faut une version ×2 (1210×1600) pour Retina |
+| `hearts-dragon-baby` HD | Hero (révélé après Hold to hatch), objectif | Le rendu fait 600×800 et s'affiche jusqu'à ~600×800 px CSS : il faut une version ×2 pour Retina |
+| `box-render-sealed` / `-open` / `-habitat` / `-stickers` | The Box (4 panneaux, `.ph-tag`) | Rendus du packaging. Aujourd'hui : boîte dessinée en CSS + habitat in-game en remplacement |
+| `ingame-event-screen` | Play (écran du téléphone) | Capture de l'événement Saint-Valentin in-game, autorisée à la publication (les `reference/ingame-*` ne doivent pas être publiées) |
+| Yeux HD | Story (`assets/dragon/eyes/eye-b-*.png`, ~100 px) | Sprites des yeux en ≥ 600 px, avec un vrai regard vers la droite (aujourd'hui : miroir de la gauche) |
+| Badges officiels des stores | Play, footer | Badges App Store / Google Play / Microsoft Store officiels (aujourd'hui : lignes texte) |
 
 ## À faire valider par Gameloft
 
 - [ ] Formulation des mentions légales du footer (© 2027 Gameloft…)
 - [ ] Paliers 250 / 500 / 750 (`CAMPAIGN.milestones`), affichés comme « subject to Gameloft approval »
 - [ ] Finitions proposées : glossy heart eyes, gold-glitter earring (`CAMPAIGN.figurine.finishes`)
+- [ ] FAQ : deux réponses marquées « Draft » / « Placeholder » (dates d'expédition, objectif non atteint)
 
 ## Technique
 
 - [ ] Déploiement : ne publier que `index.html`, `css/`, `js/`, `assets/`. Le dossier `assets-hearts-dragon/` (dont `reference/`, popups officielles) ne doit jamais être mis en ligne
-- [ ] Le bouton « Pre-order » du toast Hold to hatch ouvrira le drawer (étape 6)
 - [ ] Brancher un vrai backend à la place de `js/store.js` (garder `getCount` / `addPreorder` / `subscribe`)
 - [ ] Remplacer les liens stores `#` dans `CAMPAIGN.stores`
 - [ ] Image Open Graph dédiée 1200×630 (aujourd'hui : rendu du dragon)
+- [ ] Figurine (section « Piece by piece ») : positions des fragments (`--l --t --w` dans index.html) calées à l'œil, à ajuster si l'équipe fournit les coordonnées exactes
+- [ ] Images responsives (`srcset`) quand les rendus HD arriveront ; `cwebp` est dispo pour générer les tailles
 
 ## Paramètres de test (URL)
 

@@ -10,6 +10,13 @@ import { initHero, heroIntro } from "./hero.js";
 import { initHatch } from "./hatch.js";
 import { initCursor } from "./cursor.js";
 import { initCountdowns } from "./countdown.js";
+import { initEyes, initStoryText } from "./eyes.js";
+import { initAssemble } from "./assemble.js";
+import { initBox } from "./box.js";
+import { initStickers } from "./stickers.js";
+import { initGoal } from "./egg-meter.js";
+import { initPreorder } from "./preorder.js";
+import { initPlay } from "./play.js";
 import { qs, qsa, reducedMotion, formatPrice, dur, ease } from "./utils.js";
 
 /* ---------- 1. Données de campagne -> DOM (data-bind) ---------- */
@@ -18,8 +25,18 @@ function bindCampaign() {
     month: "short", day: "numeric", year: "numeric", timeZone: CAMPAIGN.endTimeZone,
   }).format(new Date(CAMPAIGN.endISO));
 
+  const endDateLong = new Intl.DateTimeFormat("en-US", {
+    month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: CAMPAIGN.endTimeZone, timeZoneName: "short",
+  }).format(new Date(CAMPAIGN.endISO));
+  // « the United States, the European Union, the United Kingdom and Brazil »
+  const withArticle = (m) => (/^(United|European)/.test(m) ? `the ${m}` : m);
+  const marketsInline = new Intl.ListFormat("en-US", { type: "conjunction", style: "long" })
+    .format(CAMPAIGN.markets.map(withArticle)).replace(/, and /, " and ");
+
   const values = {
     price: formatPrice(CAMPAIGN.priceUSD),
+    endDateLong,
+    marketsInline,
     target: String(CAMPAIGN.target),
     count: String(store.getCount()),
     endDate,
@@ -33,7 +50,7 @@ function bindCampaign() {
       el.replaceChildren(...CAMPAIGN.markets.map((m) => Object.assign(document.createElement("li"), { textContent: m })));
     } else if (key in values) {
       el.textContent = values[key];
-      if (key === "endDate" && el.tagName === "TIME") el.dateTime = CAMPAIGN.endISO;
+      if (key.startsWith("endDate") && el.tagName === "TIME") el.dateTime = CAMPAIGN.endISO;
     }
   });
   qsa("[data-store-link]").forEach((a) => (a.href = CAMPAIGN.stores[a.dataset.storeLink] || "#"));
@@ -149,6 +166,40 @@ function initPreorderTriggers() {
   });
 }
 
+/* ---------- 7. FAQ : la réponse apparaît en fondu (transform + opacity) ---------- */
+function initFaq() {
+  const list = qs(".faq__list");
+  const items = qsa(".qa");
+  // Réserve la hauteur de la plus longue réponse : ouvrir/fermer ne déplace plus le footer
+  const reserve = () => {
+    if (!list) return;
+    list.style.minHeight = "";
+    const probe = document.createElement("div");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${list.clientWidth}px`;
+    list.append(probe);
+    let max = 0;
+    items.forEach((d) => {
+      const a = qs(".qa__a", d).cloneNode(true);
+      a.removeAttribute("id");
+      probe.append(a);
+      max = Math.max(max, a.offsetHeight);
+      a.remove();
+    });
+    probe.remove();
+    const openNow = items.reduce((h, d) => h + (d.open ? qs(".qa__a", d).offsetHeight : 0), 0);
+    list.style.minHeight = `${list.offsetHeight - openNow + max}px`;
+  };
+  document.fonts.ready.then(reserve);
+  let t = 0;
+  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(reserve, 150); });
+
+  items.forEach((d) => d.addEventListener("toggle", () => {
+    if (!d.open || reducedMotion) return;
+    animate(qs(".qa__a", d), { opacity: [0, 1], transform: ["translateY(-6px)", "translateY(0px)"] }, { duration: dur("--dur-base"), ease: ease("--ease-out") });
+  }));
+}
+
 /* ---------- Démarrage ---------- */
 bindCampaign();
 initSmooth();
@@ -161,8 +212,30 @@ initCountdowns();
 initReveals();
 initHero();
 initHatch();
+initEyes();
+initStoryText();
+initAssemble();
+initBox();
+initStickers();
+initGoal();
+initPlay();
+initFaq();
+initPreorder();
 initCursor();
 initPreorderTriggers();
 preloaderDone.then(heroIntro);
 store.startDemo();
 document.documentElement.classList.add("is-ready");
+
+// Motion mesure les cibles de scroll() au resize seulement : si la page change de hauteur
+// (polices, images, rail de The Box), on relance une mesure.
+{
+  let lastH = 0, t = 0;
+  new ResizeObserver(() => {
+    const h = document.body.scrollHeight;
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    clearTimeout(t);
+    t = setTimeout(() => dispatchEvent(new Event("resize")), 120);
+  }).observe(document.body);
+}

@@ -19,6 +19,8 @@ export function initHatch() {
   const bottom = qs('[data-hatch-half="bottom"]', root);
   const hop = qs("[data-dragon-hop]");
   const sub = qs("[data-hatch-sub]", root);
+  const hint = qs(".hatch__hint", root);
+  const stage = root.closest("[data-hero-stage]");
 
   const HOLD_MS = dur("--dur-hold") * 1000;
   if (matchMedia("(hover: none)").matches) sub.textContent = "Long-press the egg";
@@ -92,6 +94,8 @@ export function initHatch() {
 
   async function hatch() {
     state = "hatching";
+    // première éclosion : le dragon sort de l'œuf central, puis l'œuf suivant reviendra dans le coin
+    const first = stage?.classList.contains("is-unhatched");
     root.classList.remove("is-holding");
     vibrate([20, 40, 30]);
     play("crack");
@@ -99,26 +103,36 @@ export function initHatch() {
     shake.s = 1;
     render();
 
+    if (first) animate(hint, { opacity: 0 }, { duration: dur("--dur-quick") });
+
     if (reducedMotion) {
       await animate([top, bottom], { opacity: 0 }, { duration: dur("--dur-base") });
+      if (first) revealDragon();
     } else {
       animate(ringSvg, { opacity: 0, transform: "scale(1.15)" }, { duration: dur("--dur-base"), ease: ease("--ease-out") });
       animate(top, { transform: "translate(16%, -78%) rotate(32deg)", opacity: [1, 1, 0] }, { duration: dur("--dur-slow"), ease: ease("--ease-out") });
       animate(bottom, { transform: ["translateY(0)", "translateY(6%) rotate(-5deg)", "translateY(4%) rotate(-3deg)"] }, { duration: dur("--dur-base"), ease: ease("--ease-hatch") });
       animate(bottom, { opacity: 0 }, { duration: dur("--dur-base"), delay: 0.55 });
       burst(egg);
-      hopDragon(hop);
+      if (first) setTimeout(revealDragon, 160);
+      else hopDragon(hop);
       setTimeout(() => play("chime"), 120);
     }
 
     toast({
-      title: "Aww, she likes you!",
-      text: "That one was practice. Each pre-order drops a real heart in the egg. At 750, she hatches.",
+      title: first ? "Hello, you!" : "Aww, she likes you!",
+      text: first
+        ? "That egg was a warm-up. Each pre-order drops a real heart in the big one. At 750, the figurine hatches."
+        : "Each pre-order drops a real heart in the egg. At 750, she hatches.",
       action: { label: "Pre-order", attrs: { "data-preorder": "" } },
     });
 
-    // un nouvel œuf apparaît : on peut recommencer
+    // un nouvel œuf apparaît (dans le coin après la première éclosion) : on peut recommencer
     setTimeout(() => {
+      if (first) {
+        stage.classList.remove("is-unhatched");
+        animate(hint, { opacity: [0, 1] }, { duration: dur("--dur-base") });
+      }
       progress = 0;
       render();
       top.style.transform = bottom.style.transform = "";
@@ -135,6 +149,23 @@ export function initHatch() {
         state = "idle";
       });
     }, 2400);
+  }
+
+  // Le dragon jaillit de l'œuf : opacité + transform uniquement
+  function revealDragon() {
+    if (reducedMotion) {
+      animate(hop, { opacity: [0, 1] }, { duration: dur("--dur-base") });
+      return;
+    }
+    const e = egg.getBoundingClientRect();
+    const h = hop.getBoundingClientRect();
+    // part du centre de l'œuf, toute petite, puis grandit en ressort
+    const dx = e.left + e.width / 2 - (h.left + h.width / 2);
+    const dy = e.top + e.height / 2 - (h.top + h.height);
+    animate(hop, { opacity: [0, 1] }, { duration: dur("--dur-quick") });
+    animate(hop, { transform: [`translate(${dx}px, ${dy}px) scale(0.15)`, "translate(0px, 0px) scale(1)"] }, spring("soft")).then(() => {
+      hop.style.transform = "";
+    });
   }
 
   // --- Entrées ---
