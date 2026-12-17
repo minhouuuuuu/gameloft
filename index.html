@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hearts Dragon Collector Figurine · Pre-order · Dragon Mania Legends</title>
+  <meta name="description" content="Love, hatched. Pre-order the 12 cm Hearts Dragon collector figurine for $29.99. 750 hearts and she hatches: production starts. Ships to the US, EU, UK and Brazil.">
+  <meta name="theme-color" content="#FFF8EE">
+  <meta property="og:title" content="Love, hatched. · Hearts Dragon Collector Figurine">
+  <meta property="og:description" content="750 pre-orders and she hatches. $29.99, 12 cm, bonus A6 sticker sheet.">
+  <meta property="og:image" content="assets/dragon/hearts-dragon.png">
+  <link rel="icon" href="assets/dragon/hearts-icon.png">
+
+  <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/dragon/hearts-dragon.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Versions épinglées (vérifiées le 2026-12-18) -->
+  <script type="importmap">
+  { "imports": {
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.31/+esm",
+      "motion": "https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm"
+  } }
+  </script>
+  <script>
+    (function (d) {
+      var h = d.documentElement; h.classList.add("js");
+      var skip = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try { skip = skip || sessionStorage.getItem("hearts-dragon:preloaded") === "1"; } catch (e) {}
+      if (skip) h.classList.add("skip-preload");
+      // filet de sécurité : si les modules ne chargent pas, rien ne reste caché
+      setTimeout(function () { h.classList.add("reveal-fallback"); }, 4000);
+    })(document);
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ PRELOADER (≤ 1,5 s, une fois par session) ============ -->
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__panel preloader__panel--top" data-preloader-top></div>
+    <div class="preloader__panel preloader__panel--bottom" data-preloader-bottom></div>
+    <div class="preloader__center">
+      <svg class="preloader__ring" viewBox="0 0 120 120" focusable="false">
+        <circle class="ring-track" cx="60" cy="60" r="56" pathLength="1"/>
+        <circle class="ring-progress" cx="60" cy="60" r="56" pathLength="1" data-preloader-ring/>
+      </svg>
+      <div class="preloader__egg" data-preloader-egg>
+        <img class="egg-half egg-half--top" data-preloader-half="top" src="assets/dragon/hearts-egg.webp" width="205" height="219" alt="">
+        <img class="egg-half egg-half--bottom" data-preloader-half="bottom" src="assets/dragon/hearts-egg.webp" width="205" height="219" alt="">
+      </div>
+      <p class="preloader__pct tnum"><span data-preloader-pct>0</span>%</p>
+    </div>
+  </div>
+
+  <!-- Fond de page : couches de couleur en fondu (opacity uniquement) -->
+  <div class="bg-stage" aria-hidden="true">
+    <span class="bg-layer is-active" data-layer="cream"></span>
+    <span class="bg-layer" data-layer="blush"></span>
+    <span class="bg-layer" data-layer="butter"></span>
+    <span class="bg-layer" data-layer="peach"></span>
+    <span class="bg-layer" data-layer="night"></span>
+    <span class="bg-layer" data-layer="rose"></span>
+  </div>
+
+  <!-- Forme d'œuf réutilisée par les jauges SVG -->
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="egg-path" d="M50 3C26 3 6 44 6 78c0 28 19 47 44 47s44-19 44-47C94 44 74 3 50 3z"/>
+      <clipPath id="egg-clip-header"><use href="#egg-path"/></clipPath>
+      <symbol id="heart" viewBox="0 0 24 22"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.2 16.3 1.5 12.9 1.5 8.1 1.5 4.6 4.1 2 7.3 2c1.9 0 3.6.9 4.7 2.4C13.1 2.9 14.8 2 16.7 2c3.2 0 5.8 2.6 5.8 6.1 0 4.8-3.7 8.2-9.4 12.7-.3.3-.7.4-1.1.4z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <div class="site-header__bar">
+      <a class="brand" href="#top" aria-label="Dragon Mania Legends, back to top" data-cursor="link">
+        <!-- PLACEHOLDER : logo officiel DML à fournir par Gameloft -->
+        <span class="ph ph--logo" data-asset="dml-logo">DML logo</span>
+        <span class="brand__sub">Hearts Dragon<br>Collector</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#story" data-cursor="link">Story</a></li>
+          <li><a href="#figurine" data-cursor="link">Figurine</a></li>
+          <li><a href="#box" data-cursor="link">The box</a></li>
+          <li><a href="#stickers" data-cursor="link">Stickers</a></li>
+          <li><a href="#goal" data-cursor="link">The goal</a></li>
+          <li><a href="#play" data-cursor="link">Play</a></li>
+          <li><a href="#faq" data-cursor="link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="nest-chip" href="#goal" data-cursor="link" data-nest-chip>
+          <svg class="mini-egg" viewBox="0 0 100 128" aria-hidden="true" focusable="false">
+            <use href="#egg-path" class="mini-egg__shell"/>
+            <g clip-path="url(#egg-clip-header)">
+              <rect class="mini-egg__fill" data-egg-fill x="0" y="0" width="100" height="128"/>
+            </g>
+            <use href="#egg-path" class="mini-egg__rim"/>
+          </svg>
+          <span class="nest-chip__count"><span data-bind="count">486</span><span class="nest-chip__target">/<span data-bind="target">750</span></span></span>
+          <span class="visually-hidden">hearts so far. See the goal.</span>
+          <span class="demo-chip" data-demo-only title="Simulated counter for this demo">Demo</span>
+        </a>
+
+        <button class="icon-btn sound-toggle" type="button" aria-pressed="false" data-sound-toggle data-cursor="link">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="sound-toggle__waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sound-toggle__off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="visually-hidden">Sound</span>
+        </button>
+
+        <button class="btn btn--primary btn--sm header-cta" type="button" data-preorder data-cursor="cta">
+          <span class="btn__label">Pre-order <span class="header-cta__price" aria-hidden="true">· <span data-bind="price">$29.99</span></span></span>
+          <span class="visually-hidden">for <span data-bind="price">$29.99</span></span>
+        </button>
+
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+          <span class="menu-toggle__lines" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile / tablette -->
+  <div class="site-menu" id="site-menu" data-menu inert>
+    <nav aria-label="Mobile">
+      <ol class="site-menu__list">
+        <li><a href="#story">Story</a></li>
+        <li><a href="#figurine">Figurine</a></li>
+        <li><a href="#box">The box</a></li>
+        <li><a href="#stickers">Stickers</a></li>
+        <li><a href="#goal">The goal</a></li>
+        <li><a href="#play">Play</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+    <div class="site-menu__foot">
+      <button class="btn btn--ghost btn--sm" type="button" aria-pressed="false" data-sound-toggle>
+        <span class="btn__label">Sound: <span data-sound-label>off</span></span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ HERO ============ -->
+    <section class="section hero" id="top" data-bg="cream" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow" data-hero-intro>Valentine's 2027 · Collector figurine</p>
+          <h1 class="hero__title display" id="hero-title" data-reveal="lines" data-reveal-after="preloader">Love, <em>hatched.</em></h1>
+          <p class="lede hero__lede" data-hero-intro>The Hearts Dragon is flying out of Dragolandia and onto your shelf. Twelve glossy, heart-eyed centimetres of her, if <span data-bind="target">750</span> of us pre-order before Valentine's night.</p>
+
+          <div class="hero__buy" data-hero-intro>
+            <p class="price"><span data-bind="price">$29.99</span> <span class="price__note">USD · pre-order · bonus sticker sheet</span></p>
+            <div class="btn-row">
+              <button class="btn btn--primary btn--lg" type="button" data-preorder data-cursor="cta" data-magnetic><span class="btn__label">Pre-order<svg class="btn__heart" aria-hidden="true" focusable="false"><use href="#heart"/></svg></span></button>
+              <a class="btn btn--ghost btn--lg" href="#play" data-cursor="play" data-magnetic><span class="btn__label">Play free</span></a>
+            </div>
+          </div>
+
+          <div class="hero-nest" data-hero-intro>
+            <a class="hero-nest__item" href="#goal" data-cursor="link">
+              <span class="label">The nest closes in</span>
+              <span class="countdown-inline tnum" data-countdown>
+                <span aria-hidden="true"><span data-unit="days">00</span><i>d</i> <span data-unit="hours">00</span><i>h</i> <span data-unit="minutes">00</span><i>m</i> <span data-unit="seconds">00</span><i>s</i></span>
+                <span class="visually-hidden" data-countdown-sr></span>
+              </span>
+            </a>
+            <a class="hero-nest__item hero-nest__item--gauge" href="#goal" data-cursor="link">
+              <span class="label"><span class="tnum" data-bind="count">486</span> / <span data-bind="target">750</span> hearts</span>
+              <span class="gauge" role="progressbar" aria-label="Pre-orders toward the goal" aria-valuemin="0" aria-valuemax="750" aria-valuenow="486" data-gauge>
+                <span class="gauge__fill" data-gauge-fill></span>
+                <span class="gauge__tick" style="--at: 0.3333"></span>
+                <span class="gauge__tick" style="--at: 0.6667"></span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__stage" data-hero-stage>
+          <div class="hero__glow" data-depth="0.15" aria-hidden="true"></div>
+          <div class="hero__floaters" aria-hidden="true">
+            <span class="floater floater--1" data-depth="0.9"><svg><use href="#heart"/></svg></span>
+            <span class="floater floater--2" data-depth="0.5"><svg><use href="#heart"/></svg></span>
+            <span class="floater floater--3" data-depth="1.2"><svg><use href="#heart"/></svg></span>
+            <span class="floater floater--4" data-depth="0.35"><svg><use href="#heart"/></svg></span>
+            <span class="floater floater--5" data-depth="0.7"><svg><use href="#heart"/></svg></span>
+            <span class="floater floater--spark" data-depth="1"><svg viewBox="0 0 24 24"><path d="M12 0c.7 6.4 5.6 11.3 12 12-6.4.7-11.3 5.6-12 12-.7-6.4-5.6-11.3-12-12C6.4 11.3 11.3 6.4 12 0z"/></svg></span>
+          </div>
+          <div class="hero__dragon-wrap" data-depth="0.45">
+            <div class="hero__dragon-hop" data-dragon-hop>
+              <img class="hero__dragon" data-hero-dragon src="assets/dragon/hearts-dragon.webp" width="605" height="800" alt="The Hearts Dragon: a pink baby dragon with big heart-shaped eyes and a gold-glitter earring, hugging a red heart." fetchpriority="high">
+            </div>
+          </div>
+          <span class="hero__badge-wrap" data-depth="0.8"><span class="badge hero__badge">LIMITED!</span></span>
+
+          <div class="hatch" data-hatch>
+            <button class="hatch__egg" type="button" data-hatch-egg data-cursor="hold" aria-describedby="hatch-hint">
+              <svg class="hatch__ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                <circle class="ring-track" cx="60" cy="60" r="56" pathLength="1"/>
+                <circle class="ring-progress" cx="60" cy="60" r="56" pathLength="1" data-hatch-ring/>
+              </svg>
+              <span class="hatch__shell" data-hatch-shell>
+                <img class="egg-half egg-half--top" data-hatch-half="top" src="assets/dragon/hearts-egg.webp" width="205" height="219" alt="">
+                <img class="egg-half egg-half--bottom" data-hatch-half="bottom" src="assets/dragon/hearts-egg.webp" width="205" height="219" alt="">
+              </span>
+              <span class="visually-hidden">Hold to hatch the egg</span>
+            </button>
+            <p class="hatch__hint" id="hatch-hint">
+              <span class="hatch__hint-main">Hold to hatch</span>
+              <span class="hatch__hint-sub" data-hatch-sub>Press and hold the egg, or hold Space</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true" data-marquee>
+        <div class="marquee__track" data-marquee-track>
+          <div class="marquee__group">
+            <span class="marquee__item marquee__item--display">Love, hatched</span><svg class="marquee__heart"><use href="#heart"/></svg>
+            <span class="marquee__item">12 cm · 200 g</span><svg class="marquee__heart"><use href="#heart"/></svg>
+            <span class="marquee__item marquee__item--badge">LIMITED!</span><svg class="marquee__heart"><use href="#heart"/></svg>
+            <span class="marquee__item"><span data-bind="target">750</span> hearts to hatch her</span><svg class="marquee__heart"><use href="#heart"/></svg>
+            <span class="marquee__item">Ships to US · EU · UK · Brazil</span><svg class="marquee__heart"><use href="#heart"/></svg>
+            <span class="marquee__item marquee__item--display"><span data-bind="price">$29.99</span></span><svg class="marquee__heart"><use href="#heart"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STORY (yeux) ============ -->
+    <section class="section story" id="story" data-bg="blush" aria-labelledby="story-title">
+      <div class="wrap">
+        <p class="eyebrow">01 · The story</p>
+        <h2 class="display h2" id="story-title" data-reveal="lines">She's been watching you.</h2>
+      </div>
+    </section>
+
+    <!-- ============ ASSEMBLE ============ -->
+    <section class="section assemble" id="figurine" data-bg="butter" aria-labelledby="figurine-title">
+      <div class="wrap">
+        <p class="eyebrow">02 · The figurine</p>
+        <h2 class="display h2" id="figurine-title" data-reveal="lines">Piece by piece.</h2>
+      </div>
+    </section>
+
+    <!-- ============ THE BOX ============ -->
+    <section class="section box" id="box" data-bg="peach" aria-labelledby="box-title">
+      <div class="wrap">
+        <p class="eyebrow">03 · The box</p>
+        <h2 class="display h2" id="box-title" data-reveal="lines">Her first home.</h2>
+      </div>
+    </section>
+
+    <!-- ============ STICKERS ============ -->
+    <section class="section stickers" id="stickers" data-bg="cream" aria-labelledby="stickers-title">
+      <div class="wrap">
+        <p class="eyebrow">04 · Bonus sticker sheet</p>
+        <h2 class="display h2" id="stickers-title" data-reveal="lines">Make it yours.</h2>
+      </div>
+    </section>
+
+    <!-- ============ GOAL / THE NEST ============ -->
+    <section class="section goal theme-night" id="goal" data-bg="night" aria-labelledby="goal-title">
+      <div class="wrap">
+        <p class="eyebrow">05 · The nest</p>
+        <h2 class="display h2" id="goal-title" data-reveal="lines"><span data-bind="target">750</span> hearts to hatch her.</h2>
+      </div>
+    </section>
+
+    <!-- ============ PLAY ============ -->
+    <section class="section play" id="play" data-bg="blush" aria-labelledby="play-title">
+      <div class="wrap">
+        <p class="eyebrow">06 · Play free</p>
+        <h2 class="display h2" id="play-title" data-reveal="lines">Meet her in Dragolandia.</h2>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" data-bg="cream" aria-labelledby="faq-title">
+      <div class="wrap">
+        <p class="eyebrow">07 · FAQ</p>
+        <h2 class="display h2" id="faq-title" data-reveal="lines">Questions, answered.</h2>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" data-bg="rose">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__cta">
+          <p class="eyebrow">The nest closes <time data-bind="endDate" datetime="2027-02-14T23:59:59-08:00">Feb 14, 2027</time></p>
+          <p class="footer__price"><span data-bind="price">$29.99</span></p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="button" data-preorder data-cursor="cta"><span class="btn__label">Pre-order</span></button>
+            <a class="btn btn--ghost" href="#play" data-cursor="play"><span class="btn__label">Play free</span></a>
+          </div>
+        </div>
+
+        <nav class="footer__col" aria-label="Footer">
+          <h2 class="label">On this page</h2>
+          <ul>
+            <li><a href="#figurine" data-cursor="link">The figurine</a></li>
+            <li><a href="#box" data-cursor="link">The box</a></li>
+            <li><a href="#goal" data-cursor="link">The goal</a></li>
+            <li><a href="#faq" data-cursor="link">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="label">Play Dragon Mania Legends</h2>
+          <ul>
+            <li><a href="#" data-store-link="ios" data-cursor="link">App Store (iOS)</a></li>
+            <li><a href="#" data-store-link="android" data-cursor="link">Google Play (Android)</a></li>
+            <li><a href="#" data-store-link="windows" data-cursor="link">Microsoft Store (Windows)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="label">Ships to</h2>
+          <ul data-bind="markets">
+            <li>United States</li><li>European Union</li><li>United Kingdom</li><li>Brazil</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer__signature" aria-hidden="true">Love, <em>hatched.</em></p>
+
+      <div class="footer__legal">
+        <!-- Formulation à vérifier avec Gameloft -->
+        <p>© 2027 Gameloft. All rights reserved. Gameloft, the Gameloft logo and Dragon Mania Legends are trademarks of Gameloft in the U.S. and/or other countries.</p>
+        <p>Student project · RMIT University Vietnam × Gameloft Hanoi · Demo only, no payment taken.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

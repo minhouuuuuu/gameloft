@@ -1,0 +1,148 @@
+/* ==========================================================================
+   TOKENS : couleurs, typo, espaces, durées, easings, ressorts.
+   Le JS lit les durées / easings / ressorts ici (js/utils.js).
+   Règle : aucun bleu dans l'UI. Le bleu n'existe que dans les rendus du dragon.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-var-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-var-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url("../assets/fonts/bagel-fat-one-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* --- Palette équipe --- */
+  --c-blush: #F0B7CA;      /* rose pastel */
+  --c-butter: #FCEEBF;     /* jaune pastel */
+  --c-peach: #F8BB82;      /* pêche */
+  --c-rose: #EE7EB0;       /* rose moyen */
+  --c-raspberry: #E63772;  /* framboise : déco + gros texte uniquement (blanc dessus = 4.07:1) */
+
+  /* --- Ajouts --- */
+  --c-cream: #FFF8EE;      /* fond */
+  --c-ink: #3A0E1E;        /* Cocoa Berry : texte (15.8:1 sur crème, 6.5:1 sur rose) */
+  --c-ink-2: #6E2440;      /* texte secondaire (≥ 6.2:1 sur crème/blush/butter/peach ; pas sur rose) */
+  --c-cta: #B5174F;        /* Raspberry Deep : boutons (blanc dessus = 6.56:1) */
+  --c-cta-press: #9E1446;  /* survol/pression (blanc dessus = 7.95:1) */
+  --c-gold: #D9B24C;       /* Glitter Gold : déco (8.3:1 sur nuit) */
+  --c-gold-ink: #8A5A00;   /* or lisible sur clair (5.6:1 sur crème) */
+  --c-white: #FFFFFF;
+
+  /* --- Thème nuit (section Goal) --- */
+  --c-night: #3A0E1E;
+  --c-night-2: #4D1428;
+  --c-night-text: #FFF8EE;
+  --c-night-text-2: #F0B7CA;
+  --c-night-accent: #EE7EB0;  /* 6.5:1 sur nuit */
+
+  /* --- Rôles --- */
+  --c-bg: var(--c-cream);
+  --c-text: var(--c-ink);
+  --c-text-2: var(--c-ink-2);
+  --c-accent-text: var(--c-cta);   /* mots en accent dans les titres (6.2:1 sur crème) */
+  --c-line: rgb(58 14 30 / 0.16);
+  --c-focus: var(--c-ink);
+  --c-focus-halo: var(--c-cream);
+  --c-shadow: 58 14 30;
+
+  /* --- Typo --- */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-badge: "Bagel Fat One", "Fraunces", ui-rounded, sans-serif;
+  --display-axes: "SOFT" 100, "WONK" 0;
+  --display-axes-wonk: "SOFT" 100, "WONK" 1;
+
+  --fs-hero: clamp(4.25rem, 14.5vw, 16rem);
+  --fs-h2: clamp(2.75rem, 7.4vw, 8rem);
+  --fs-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+  --fs-number: clamp(3.5rem, 9vw, 9rem);
+  --fs-lede: clamp(1.125rem, 1.35vw, 1.375rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;
+
+  --lh-tight: 0.9;
+  --lh-snug: 1.15;
+  --lh-body: 1.55;
+  --tracking-label: 0.14em;
+
+  /* --- Espaces & layout --- */
+  --gutter: clamp(20px, 4vw, 64px);
+  --wrap-max: 1680px;
+  --section-pad: clamp(96px, 12vw, 200px);
+  --header-h: 64px;
+  --header-top: 16px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 24px 60px -28px rgb(var(--c-shadow) / 0.45);
+  --shadow-lift: 0 40px 80px -30px rgb(var(--c-shadow) / 0.5);
+
+  /* --- Mouvement --- */
+  --dur-instant: 120ms;
+  --dur-quick: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+  --dur-bg: 900ms;      /* fondu du fond entre sections */
+  --dur-hold: 1200ms;   /* Hold to hatch */
+  --dur-crack: 220ms;   /* secousse avant la fente */
+  --dur-open: 750ms;    /* ouverture du préchargeur */
+  --dur-hop: 850ms;     /* saut du dragon */
+  --dur-burst: 1100ms;  /* cœurs qui jaillissent */
+  --dur-scroll: 1200ms; /* navigation par ancre (Lenis) */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* révélations (expo out) */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);      /* sorties */
+  --ease-fill: cubic-bezier(0.65, 0, 0.35, 1);   /* remplissage, liquide */
+  --ease-hatch: cubic-bezier(0.34, 1.56, 0.64, 1); /* éclosion : léger overshoot */
+
+  --spring-base-stiffness: 380;  /* drag, retours */
+  --spring-base-damping: 26;
+  --spring-soft-stiffness: 170;  /* œuf, jauges */
+  --spring-soft-damping: 18;
+  --spring-pop-stiffness: 520;   /* petits rebonds */
+  --spring-pop-damping: 14;
+
+  /* --- Calques --- */
+  --z-bg: -1;
+  --z-raised: 2;
+  --z-header: 50;
+  --z-menu: 45;
+  --z-drawer: 80;
+  --z-toast: 90;
+  --z-cursor: 100;
+  --z-preloader: 110;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 56px;
+    --header-top: 10px;
+  }
+}
+
+/* Mouvement réduit : fondus courts partout */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-base: 150ms;
+    --dur-slow: 150ms;
+    --dur-bg: 150ms;
+  }
+}
