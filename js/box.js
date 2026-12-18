@@ -1,6 +1,6 @@
 // The Box : états du packaging en scroll horizontal pinné (desktop) ou carrousel swipe (mobile).
 // Le packaging de l'équipe est monté en boîte 3D (CSS preserve-3d) : elle se balance doucement,
-// se tourne à la souris (ressort au relâché) et la poignée « Drag to open » soulève le couvercle.
+// se tourne à la souris (ressort au relâché) et la poignée ouvre les deux battants de sa porte de paradis.
 import { animate, scroll, frame, cancelFrame, inView } from "motion";
 import { qs, qsa, clamp, spring, reducedMotion, finePointer } from "./utils.js";
 import { play } from "./sound.js";
@@ -15,24 +15,31 @@ export function initBox() {
 }
 
 /* ---------- Boîte 3D ---------- */
-const FACES = ["back", "left", "right", "bottom"];
+// la planche de stickers A6 glissée dans une pochette, à l'intérieur du battant droit
+const SHEET = '<div class="box3d__sheet">'
+  + ["dragon", "habitat", "egg", "icon", "eye"].map((n) => `<img class="box3d__sticker box3d__sticker--${n}" src="assets/stickers/sticker-${n}.webp" alt="" loading="lazy" decoding="async">`).join("")
+  + '</div><div class="box3d__pocket"></div>';
 function initBox3d(box) {
   const body = qs("[data-box3d-body]", box);
-  // faces construites ici : le HTML ne garde que la face avant (repli sans JS)
-  FACES.forEach((f) => { const d = document.createElement("div"); d.className = `box3d__face box3d__face--${f}`; d.setAttribute("aria-hidden", "true"); body.append(d); });
-  body.insertAdjacentHTML("beforeend",
-    '<div class="box3d__hole" aria-hidden="true"></div>' +
-    '<div class="box3d__lid" aria-hidden="true"><div class="box3d__lid-out"></div><div class="box3d__lid-in"></div></div>' +
-    '<div class="box3d__dragon" aria-hidden="true"><img src="assets/dragon/hearts-dragon-baby.webp" width="600" height="800" alt="" loading="lazy" decoding="async"></div>');
+  const front = qs(".box3d__front", body);
+  // l'étiquette passe sur la boîte ; la face avant pleine (repli sans JS) est remplacée par les deux battants
+  box.setAttribute("role", "img");
+  box.setAttribute("aria-label", front.getAttribute("aria-label"));
+  front.remove();
+  body.innerHTML = ["back", "left", "right", "top", "bottom"].map((f) => `<div class="box3d__face box3d__face--${f}"></div>`).join("")
+    + ["back", "left", "right", "top", "bottom"].map((f) => `<div class="box3d__in box3d__in--${f}"></div>`).join("")
+    + '<div class="box3d__dragon"><img src="assets/dragon/hearts-dragon-baby.webp" width="600" height="800" alt="" loading="lazy" decoding="async"></div>'
+    + ["l", "r"].map((d) => `<div class="box3d__door box3d__door--${d}"><div class="box3d__door-out"></div><div class="box3d__door-in">${d === "r" ? SHEET : ""}</div></div>`).join("");
+  const baseRy = parseFloat(box.dataset.ry) || -26;
 
   const phase = Math.random() * Math.PI * 2;
   let spin = 0;      // rotation ajoutée par la main (deg)
   let spinAnim = null;
   const pose = (t) => {
-    const sway = reducedMotion ? 0 : Math.sin(t * 0.55 + phase) * 13;
+    const sway = reducedMotion ? 0 : Math.sin(t * 0.55 + phase) * 11;
     const bob = reducedMotion ? 0 : Math.sin(t * 0.4 + phase) * 2;
-    box.style.setProperty("--ry", `${(-26 + sway + spin).toFixed(2)}deg`);
-    box.style.setProperty("--rx", `${(-12 + bob).toFixed(2)}deg`);
+    box.style.setProperty("--ry", `${(baseRy + sway + spin).toFixed(2)}deg`);
+    box.style.setProperty("--rx", `${(-10 + bob).toFixed(2)}deg`);
   };
   const tick = () => pose(performance.now() / 1000);
   pose(0);
@@ -108,15 +115,15 @@ function initPack(pack) {
   if (!pack) return;
   const box = qs("[data-box3d]", pack);
   const handle = qs("[data-pack-handle]", pack);
+  const label = qs("span", handle);
   let p = 0;
   let anim = null;
 
   const render = () => {
-    const h = pack.offsetHeight;
-    box.style.setProperty("--open", p.toFixed(4)); // couvercle + figurine (calculés en CSS)
-    handle.style.transform = `translateY(${-p * h * 0.14}px)`;
+    box.style.setProperty("--open", p.toFixed(4)); // battants + figurine (calculés en CSS)
     handle.setAttribute("aria-valuenow", String(Math.round(p * 100)));
     handle.setAttribute("aria-valuetext", p > 0.95 ? "Open" : p < 0.05 ? "Closed" : "Opening");
+    label.textContent = p > 0.5 ? "Drag to close the gate" : "Drag to open the gate";
   };
 
   const settle = (to) => {
@@ -129,6 +136,7 @@ function initPack(pack) {
     }
   };
 
+  let startX = 0;
   let startY = 0;
   let startP = 0;
   let moved = 0;
@@ -137,22 +145,24 @@ function initPack(pack) {
     e.preventDefault();
     anim?.stop();
     handle.setPointerCapture(e.pointerId);
+    startX = e.clientX;
     startY = e.clientY;
     startP = p;
     moved = 0;
   });
   handle.addEventListener("pointermove", (e) => {
     if (!handle.hasPointerCapture(e.pointerId)) return;
-    const dy = startY - e.clientY;
-    moved = Math.max(moved, Math.abs(dy));
-    p = clamp(startP + dy / (pack.offsetHeight * 0.45), 0, 1);
+    // tirer dans n'importe quelle direction ouvre la porte si elle est fermée, la referme sinon
+    const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+    moved = Math.max(moved, dist);
+    p = clamp(startP + (startP < 0.5 ? 1 : -1) * dist / (pack.offsetWidth * 0.5), 0, 1);
     render();
   });
   const release = (e) => {
     if (!handle.hasPointerCapture(e.pointerId)) return;
     handle.releasePointerCapture(e.pointerId);
     if (moved < 4) settle(p > 0.5 ? 0 : 1); // un simple clic ouvre / ferme
-    else settle(p > 0.4 ? 1 : 0);
+    else settle(startP < 0.5 ? (p > 0.35 ? 1 : 0) : (p < 0.65 ? 0 : 1));
   };
   handle.addEventListener("pointerup", release);
   handle.addEventListener("pointercancel", release);
