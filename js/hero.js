@@ -1,24 +1,22 @@
 // Hero : entrée après le préchargeur, parallaxe souris, marquee lié à la vélocité Lenis, jauge résumée.
-import { animate, frame, cancelFrame, inView, stagger } from "motion";
+import { animate, frame, cancelFrame, inView } from "motion";
 import { CAMPAIGN } from "./config.js";
 import * as store from "./store.js";
 import { getVelocity, onScroll } from "./smooth.js";
 import { qs, qsa, dur, ease, spring, lerp, reducedMotion, finePointer } from "./utils.js";
 
-/* ---------- Entrée ---------- */
+/* ---------- Entrée ----------
+   La scène apparaît, l'œuf rebondit ; le texte, le prix, les boutons, le ticket, le badge et le bandeau
+   ont chacun leur propre révélation (data-rv … data-rv-after="preloader", voir reveals.js). */
 export function heroIntro() {
-  const intro = qsa("[data-hero-intro]");
   const stage = qs("[data-hero-stage]");
   const hatch = qs("[data-hatch]");
   if (reducedMotion) {
-    animate([...intro, stage], { opacity: [0, 1] }, { duration: dur("--dur-base") });
+    animate(stage, { opacity: [0, 1] }, { duration: dur("--dur-base") });
     return;
   }
   animate(stage, { opacity: [0, 1] }, { duration: dur("--dur-base") });
-  animate(hatch, { transform: ["translateY(40px)", "translateY(0px)"], opacity: [0, 1] }, { ...spring("pop"), delay: 0.45 });
-  animate(intro, { opacity: [0, 1], transform: ["translateY(24px)", "translateY(0px)"] }, {
-    duration: dur("--dur-slow"), ease: ease("--ease-out"), delay: stagger(0.08, { startDelay: 0.25 }),
-  });
+  animate(hatch, { transform: ["translateY(60px) scale(0.8)", "translateY(0px) scale(1)"], opacity: [0, 1] }, { ...spring("pop"), delay: 0.35 });
 }
 
 /* ---------- Parallaxe souris (dragon + éléments flottants) ---------- */

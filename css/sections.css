@@ -271,7 +271,6 @@ html.js .hero__stage.is-unhatched .hero__egg-wrap { opacity: 0; }
 .marquee__item--badge { display: inline-block; font-family: var(--font-badge); font-size: 1.0625rem; color: var(--c-ink); background: var(--c-butter); padding: 2px 10px 1px; border-radius: var(--radius-sm); transform: rotate(-3deg); }
 .marquee__heart { width: 18px; height: 16px; fill: var(--c-blush); flex-shrink: 0; }
 
-html.js:not(.reveal-fallback) [data-hero-intro],
 html.js:not(.reveal-fallback) .hero__stage { opacity: 0; }
 
 @media (max-width: 1023px) {
@@ -329,8 +328,8 @@ html.js:not(.reveal-fallback) .hero__stage { opacity: 0; }
   text-wrap: pretty;
 }
 /* mots révélés au scroll : la valeur basse garde un contraste ≥ 3:1 (gros texte) */
-.story__text .sw { opacity: 0.55; transition: opacity var(--dur-quick) linear; }
-.story__text .sw.is-on { opacity: 1; }
+.story__text .sw { display: inline-block; opacity: 0.55; transform: translateY(0.22em); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+.story__text .sw.is-on { opacity: 1; transform: translateY(0); }
 @media (max-width: 1023px) {
   .story__title, .eyes, .story__text { grid-column: 1 / -1; }
   .eyes { grid-row: auto; justify-content: flex-start; margin-top: 32px; }
@@ -356,30 +355,66 @@ html.js:not(.reveal-fallback) .hero__stage { opacity: 0; }
 .boxs__progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 32px; height: 1.5px; background: var(--c-line); }
 .boxs__progress span { position: absolute; inset: 0; background: var(--c-ink); transform-origin: left; transform: scaleX(0); }
 
-/* Boîte en placeholder CSS : face avant avec fenêtre en forme d'œuf, couvercle, languette */
+/* Le vrai packaging de l'équipe (assets/box/box-dieline.webp, gabarit déplié 2830×2366)
+   monté en boîte 3D : face 885 × 1295, profondeur 532 (en px du gabarit). --u = 1 px du gabarit. */
 .pack { --pw: min(400px, 30vw); position: relative; width: var(--pw); aspect-ratio: 4 / 5; }
-.pack__inside { position: absolute; left: 21%; width: 58%; bottom: 10%; aspect-ratio: 600 / 800; z-index: 1; transform: translateY(14%); }
-.pack__inside img { width: 100%; height: 100%; object-fit: contain; }
-.pack__front {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 80%; z-index: 2;
-  background: var(--c-cta);
-  color: var(--c-cream);
-  /* vraie fenêtre découpée : le dragon est derrière */
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 128'%3E%3Cpath d='M50 3C26 3 6 44 6 78c0 28 19 47 44 47s44-19 44-47C94 44 74 3 50 3z'/%3E%3C/svg%3E") 50% 26% / 50% auto no-repeat, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 128'%3E%3Cpath d='M50 3C26 3 6 44 6 78c0 28 19 47 44 47s44-19 44-47C94 44 74 3 50 3z'/%3E%3C/svg%3E") 50% 26% / 50% auto no-repeat exclude, linear-gradient(#000 0 0);
+.box3d {
+  --bw: calc(var(--pw) * 0.58); --u: calc(var(--bw) / 885);
+  --bh: calc(var(--u) * 1295); --bd: calc(var(--u) * 532);
+  --open: 0; --ry: -26deg; --rx: -12deg;
+  position: absolute; left: calc(50% - var(--bw) / 2); bottom: 9%;
+  width: var(--bw); height: var(--bh);
+  perspective: calc(var(--bw) * 6); perspective-origin: 50% 20%;
+  touch-action: pan-y;
 }
-.pack__window { position: absolute; left: 25%; width: 50%; top: 9.5%; fill: none; stroke: var(--c-cream); stroke-width: 2; overflow: visible; }
-.pack__brand { position: absolute; left: 8%; right: 8%; bottom: 13%; font-family: var(--font-display); font-variation-settings: var(--display-axes); font-size: calc(var(--pw) * 0.1); font-weight: 620; letter-spacing: -0.03em; line-height: 1; }
-.pack__line { position: absolute; left: 8%; bottom: 6%; font-size: calc(var(--pw) * 0.036); font-weight: 600; opacity: 0.85; }
-.pack__lid {
-  position: absolute; left: -3%; right: -3%; top: 8%; height: 14%; z-index: 3;
-  background: var(--c-cta-press);
-  transform-origin: 6% 100%;
+.box3d[data-box3d-drag] { cursor: grab; }
+.box3d.is-turning { cursor: grabbing; }
+.box3d__body {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
 }
-.pack__seal { position: absolute; right: 6%; top: 50%; translate: 0 -50%; font-family: var(--font-badge); font-size: calc(var(--pw) * 0.045); color: var(--c-ink); background: var(--c-butter); padding: 4px 8px; border-radius: 6px; box-shadow: 0 0 0 3px var(--c-white); rotate: -4deg; }
+.box3d__face, .box3d__lid-out {
+  position: absolute; left: 0; top: 0;
+  background: url("../assets/box/box-dieline.webp") no-repeat;
+  background-size: calc(var(--u) * 2830) calc(var(--u) * 2366);
+  backface-visibility: hidden;
+}
+.box3d__face--front { width: var(--bw); height: var(--bh); background-position: calc(var(--u) * -532) calc(var(--u) * -532); transform: translateZ(calc(var(--bd) / 2)); }
+.box3d__face--back { width: var(--bw); height: var(--bh); background-position: calc(var(--u) * -1945) calc(var(--u) * -532); transform: rotateY(180deg) translateZ(calc(var(--bd) / 2)); }
+.box3d__face--left { width: var(--bd); height: var(--bh); left: calc((var(--bw) - var(--bd)) / 2); background-position: 0 calc(var(--u) * -532); transform: rotateY(-90deg) translateZ(calc(var(--bw) / 2)); }
+.box3d__face--right { width: var(--bd); height: var(--bh); left: calc((var(--bw) - var(--bd)) / 2); background-position: calc(var(--u) * -1417) calc(var(--u) * -532); transform: rotateY(90deg) translateZ(calc(var(--bw) / 2)); }
+.box3d__face--bottom { width: var(--bw); height: var(--bd); top: calc((var(--bh) - var(--bd)) / 2); background-position: calc(var(--u) * -532) calc(var(--u) * -1827); transform: rotateX(-90deg) translateZ(calc(var(--bh) / 2)); }
+/* intérieur vu par l'ouverture, juste sous le couvercle */
+.box3d__hole {
+  position: absolute; left: 0; width: var(--bw); height: var(--bd); top: calc(var(--bh) * 0.03 - var(--bd) / 2);
+  background: radial-gradient(ellipse at 50% 40%, #7A0E44, #4D0A2C);
+  transform: rotateX(90deg); backface-visibility: hidden;
+}
+/* couvercle : charnière sur l'arête arrière, s'ouvre vers l'arrière */
+.box3d__lid {
+  position: absolute; left: 0; top: 0; width: var(--bw); height: var(--bd);
+  transform-style: preserve-3d; transform-origin: 50% 0;
+  transform: translateZ(calc(var(--bd) / -2)) rotateX(calc(90deg + var(--open) * 118deg));
+}
+.box3d__lid-out { width: 100%; height: 100%; background-position: calc(var(--u) * -532) 0; }
+.box3d__lid-in { position: absolute; inset: 0; background: #C2186F; transform: rotateX(180deg); backface-visibility: hidden; }
+/* la figurine (plan toujours tourné vers nous) sort de la boîte quand on l'ouvre */
+.box3d__dragon {
+  position: absolute; left: 8%; width: 84%; aspect-ratio: 600 / 800;
+  bottom: 0; transform-origin: 50% 100%;
+  transform: translateY(calc(var(--open) * var(--bh) * -0.74)) rotateY(calc(var(--ry) * -1)) rotateX(calc(var(--rx) * -1));
+}
+.box3d__dragon img { width: 100%; height: 100%; object-fit: contain; }
+.box3d__shadow {
+  position: absolute; left: -45%; right: -45%; bottom: calc(var(--bh) * -0.09); height: calc(var(--bh) * 0.2);
+  background: radial-gradient(closest-side, rgb(58 14 30 / 0.28), rgb(58 14 30 / 0));
+  z-index: -1; pointer-events: none;
+}
+/* sans JS : la face avant seule, à plat */
+html:not(.js) .box3d__body { transform: none; }
+
 .pack__handle {
-  position: absolute; z-index: 4; left: 50%; top: 0; translate: -50% 0;
+  position: absolute; z-index: 4; left: 62%; top: 30%;
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; padding: 0 16px;
   font-size: 0.875rem; font-weight: 650;
@@ -389,15 +424,12 @@ html.js:not(.reveal-fallback) .hero__stage { opacity: 0; }
   touch-action: none; user-select: none;
 }
 .pack__handle svg { width: 16px; height: 16px; }
-.pack--open .pack__inside, .pack--stickered .pack__inside { transform: translateY(-24%); }
-.pack__lid--off { transform: translate(-8%, -40%) rotate(-14deg); }
 .pack--habitat { display: grid; place-items: center; }
 .pack__habitat { width: 108%; max-width: none; }
 .pack__sticker { position: absolute; z-index: 3; filter: drop-shadow(0 2px 3px rgb(58 14 30 / 0.25)); }
-.pack__sticker--1 { width: 26%; right: 6%; top: 46%; rotate: 12deg; }
-.pack__sticker--2 { width: 16%; left: 8%; top: 52%; rotate: -14deg; }
-.pack__sticker--3 { width: 18%; left: 40%; top: 66%; rotate: 6deg; }
-.pack--stickered .pack__brand { bottom: 8%; }
+.pack__sticker--1 { width: 30%; right: 3%; top: 56%; rotate: 12deg; }
+.pack__sticker--2 { width: 18%; left: 5%; top: 44%; rotate: -14deg; }
+.pack__sticker--3 { width: 20%; left: 6%; top: 66%; rotate: 6deg; }
 
 /* carrousel : mobile, tablette, et desktop en mouvement réduit (classe posée par box.js) */
 .boxs.is-carousel .boxs__pin, html:not(.js) .boxs .boxs__pin { position: relative; height: auto; padding-block: var(--section-pad); overflow: visible; }

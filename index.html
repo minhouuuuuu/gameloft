@@ -155,19 +155,19 @@
     <section class="hero" id="top" data-bg="cream" aria-labelledby="hero-title">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="hero__kicker" data-hero-intro>Dragon Mania Legends · Valentine's 2027</p>
+          <p class="hero__kicker" data-rv="rise" data-rv-after="preloader" data-rv-delay="0.05">Dragon Mania Legends · Valentine's 2027</p>
           <h1 class="hero__title display" id="hero-title" data-reveal="lines" data-reveal-after="preloader">Love, <span class="hero__title-2">hatched.</span></h1>
-          <p class="lede hero__lede" data-hero-intro>The Hearts Dragon is leaving her cloud heaven for your shelf. Twelve centimetres of glossy pink and heart-shaped pupils, made only if <span data-bind="target">750</span> of us pre-order before Valentine's night.</p>
+          <p class="lede hero__lede" data-rv="words" data-rv-after="preloader" data-rv-delay="0.45">The Hearts Dragon is leaving her cloud heaven for your shelf. Twelve centimetres of glossy pink and heart-shaped pupils, made only if <span data-bind="target">750</span> of us pre-order before Valentine's night.</p>
 
-          <div class="hero__buy" data-hero-intro>
-            <p class="price"><span class="price__amount" data-bind="price">$29.99</span><span class="price__note">Limited collector figurine, boxed,<br>with a bonus A6 sticker sheet</span></p>
-            <div class="btn-row">
+          <div class="hero__buy">
+            <p class="price"><span class="price__amount" data-bind="price" data-rv="roll" data-rv-after="preloader" data-rv-delay="0.75">$29.99</span><span class="price__note" data-rv="left" data-rv-after="preloader" data-rv-delay="1">Limited collector figurine, boxed,<br>with a bonus A6 sticker sheet</span></p>
+            <div class="btn-row" data-rv-stagger="pop" data-rv-after="preloader" data-rv-delay="1.05">
               <button class="btn btn--primary btn--lg" type="button" data-preorder data-cursor="cta" data-magnetic><span class="btn__label">Pre-order</span></button>
               <a class="btn btn--line btn--lg" href="#play" data-cursor="play" data-magnetic><span class="btn__label">Play free</span></a>
             </div>
           </div>
 
-          <dl class="ticket callout-line" data-hero-intro>
+          <dl class="ticket callout-line" data-rv-stagger="up" data-rv-after="preloader" data-rv-delay="1.25">
             <div class="ticket__cell">
               <dt>The nest closes in</dt>
               <dd>
@@ -208,14 +208,14 @@
             </svg>
           </div>
           <div class="hero__clouds" data-depth="0.3" aria-hidden="true">
-            <svg viewBox="0 0 240 96" focusable="false"><use href="#cloud"/></svg>
+            <svg viewBox="0 0 240 96" focusable="false" data-rv="up" data-rv-after="preloader" data-rv-delay="0.2"><use href="#cloud"/></svg>
           </div>
           <div class="hero__dragon-wrap" data-depth="0.5">
             <div class="hero__dragon-hop" data-dragon-hop>
               <img class="hero__dragon" data-hero-dragon src="assets/dragon/hearts-dragon-baby.webp" width="600" height="800" alt="The Hearts Dragon as a baby: a glossy pink dragon with heart-shaped pupils and a gold-glitter earring, hugging a red heart." fetchpriority="high">
             </div>
           </div>
-          <span class="hero__badge-wrap" data-depth="0.9" aria-hidden="true"><span class="badge">LIMITED!</span></span>
+          <span class="hero__badge-wrap" data-depth="0.9" aria-hidden="true"><span class="badge" data-rv="stamp" data-rv-after="preloader" data-rv-delay="1.4">LIMITED!</span></span>
 
           <div class="hatch" data-hatch>
             <button class="hatch__egg" type="button" data-hatch-egg data-cursor="hold" aria-describedby="hatch-hint">
@@ -237,7 +237,7 @@
         </div>
       </div>
 
-      <div class="marquee" aria-hidden="true" data-marquee>
+      <div class="marquee" aria-hidden="true" data-marquee data-rv="ribbon" data-rv-after="preloader" data-rv-delay="0.9">
         <div class="marquee__track" data-marquee-track>
           <div class="marquee__group">
             <span class="marquee__item marquee__item--display">Love, hatched</span><svg class="marquee__heart"><use href="#heart"/></svg>
@@ -255,8 +255,8 @@
     <!-- ============ STORY : les yeux qui te suivent ============ -->
     <section class="section story" id="story" data-bg="blush" aria-labelledby="story-title">
       <div class="wrap story__grid">
-        <h2 class="display h2 story__title" id="story-title" data-reveal="lines">She's been watching&nbsp;you.</h2>
-        <div class="eyes" data-eyes aria-hidden="true">
+        <h2 class="display h2 story__title" id="story-title" data-rv="scatter">She's been watching&nbsp;you.</h2>
+        <div class="eyes" data-eyes aria-hidden="true" data-rv-stagger="pop" data-rv-delay="0.35">
           <span class="eye is-mirrored" data-eye="left"><img src="assets/dragon/eyes/eye-b-center.png" width="101" height="99" alt="" data-eye-img></span>
           <span class="eye" data-eye="right"><img src="assets/dragon/eyes/eye-b-center.png" width="101" height="99" alt="" data-eye-img></span>
         </div>
@@ -279,15 +279,11 @@
 
             <li class="boxs__panel" aria-labelledby="box-s1">
               <div class="pack pack--sealed" data-rv="tilt" data-pack>
-                <span class="ph-tag" data-asset="box-render-sealed">Placeholder · box render</span>
-                <div class="pack__inside"><img src="assets/dragon/hearts-dragon-baby.webp" width="600" height="800" alt="" loading="lazy" decoding="async" data-pack-dragon></div>
-                <div class="pack__front">
-                  <svg class="pack__window" viewBox="0 0 100 128" aria-hidden="true"><use href="#egg-path"/></svg>
-                  <span class="pack__brand">Hearts Dragon</span>
-                  <span class="pack__line">Collector figurine · 12 cm</span>
-                </div>
-                <div class="pack__lid" data-pack-lid>
-                  <span class="pack__seal">LIMITED!</span>
+                <div class="box3d" data-box3d data-box3d-drag style="--open: 0">
+                  <div class="box3d__body" data-box3d-body>
+                    <div class="box3d__face box3d__face--front" role="img" aria-label="The Hearts Dragon collector box: she stands in a pink heaven gate among the clouds, under an arched “Heart Dragon” title and the Dragon Mania logo."></div>
+                  </div>
+                  <span class="box3d__shadow" aria-hidden="true"></span>
                 </div>
                 <button class="pack__handle" type="button" role="slider" aria-label="Drag to open the box" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Closed" data-pack-handle data-cursor="drag">
                   <span aria-hidden="true">Drag to open</span>
@@ -297,20 +293,18 @@
               <div class="boxs__caption callout-line" data-rv-stagger="up" data-rv-delay="0.2">
                 <p class="boxs__step tnum">1 / 4</p>
                 <h3 class="h3" id="box-s1">Sealed</h3>
-                <p>A window shaped like her egg, so you can say hi before you open it. Go on, pull the tab.</p>
+                <p>Her heaven gate on the front, clouds all the way round. Drag the box to turn it, then pull the tab to let her out.</p>
               </div>
             </li>
 
             <li class="boxs__panel" aria-labelledby="box-s2">
               <div class="pack pack--open" data-rv="tilt">
-                <span class="ph-tag" data-asset="box-render-open">Placeholder · box render</span>
-                <div class="pack__inside"><img src="assets/dragon/hearts-dragon-baby.webp" width="600" height="800" alt="" loading="lazy" decoding="async"></div>
-                <div class="pack__front">
-                  <svg class="pack__window" viewBox="0 0 100 128" aria-hidden="true"><use href="#egg-path"/></svg>
-                  <span class="pack__brand">Hearts Dragon</span>
-                  <span class="pack__line">Collector figurine · 12 cm</span>
+                <div class="box3d" data-box3d style="--open: 1">
+                  <div class="box3d__body" data-box3d-body>
+                    <div class="box3d__face box3d__face--front" role="img" aria-label="The box with its lid open and the Hearts Dragon figurine standing up out of it."></div>
+                  </div>
+                  <span class="box3d__shadow" aria-hidden="true"></span>
                 </div>
-                <div class="pack__lid pack__lid--off"><span class="pack__seal">LIMITED!</span></div>
               </div>
               <div class="boxs__caption callout-line" data-rv-stagger="up" data-rv-delay="0.2">
                 <p class="boxs__step tnum">2 / 4</p>
@@ -333,16 +327,12 @@
 
             <li class="boxs__panel" aria-labelledby="box-s4">
               <div class="pack pack--stickered" data-rv="tilt">
-                <span class="ph-tag" data-asset="box-render-stickers">Placeholder · box render</span>
-                <div class="pack__inside"><img src="assets/dragon/hearts-dragon-baby.webp" width="600" height="800" alt="" loading="lazy" decoding="async"></div>
-                <div class="pack__front">
-                  <svg class="pack__window" viewBox="0 0 100 128" aria-hidden="true"><use href="#egg-path"/></svg>
-                  <span class="pack__brand">Hearts Dragon</span>
-                  <img class="pack__sticker pack__sticker--1" src="assets/stickers/sticker-icon.webp" width="196" height="198" alt="" loading="lazy">
-                  <img class="pack__sticker pack__sticker--2" src="assets/stickers/sticker-eye.webp" width="129" height="127" alt="" loading="lazy">
-                  <img class="pack__sticker pack__sticker--3" src="assets/stickers/sticker-egg.webp" width="245" height="259" alt="" loading="lazy">
+                <div class="box3d" data-box3d style="--open: 0">
+                  <div class="box3d__body" data-box3d-body>
+                    <div class="box3d__face box3d__face--front" role="img" aria-label="The same box, its front decorated with three stickers from the bonus sheet."><img class="pack__sticker pack__sticker--1" src="assets/stickers/sticker-icon.webp" width="196" height="198" alt="" loading="lazy"><img class="pack__sticker pack__sticker--2" src="assets/stickers/sticker-eye.webp" width="129" height="127" alt="" loading="lazy"><img class="pack__sticker pack__sticker--3" src="assets/stickers/sticker-egg.webp" width="245" height="259" alt="" loading="lazy"></div>
+                  </div>
+                  <span class="box3d__shadow" aria-hidden="true"></span>
                 </div>
-                <div class="pack__lid pack__lid--off"><span class="pack__seal">LIMITED!</span></div>
               </div>
               <div class="boxs__caption callout-line" data-rv-stagger="up" data-rv-delay="0.2">
                 <p class="boxs__step tnum">4 / 4</p>

@@ -3,9 +3,11 @@
 //   data-rv="<type texte>"      texte découpé (flip, bounce, rise, slide, words, roll)
 //   data-rv-stagger="<type>"    les enfants (ou data-rv-items="<sélecteur>") arrivent l'un après l'autre
 //   data-rv-delay="0.2"         délai en secondes
+//   data-rv-after="preloader"   attend la fin du préchargeur (hero)
 // Une seule fois par élément, transform + opacity uniquement, rien sous prefers-reduced-motion.
 import { animate, inView } from "motion";
 import { qsa, reducedMotion, spring } from "./utils.js";
+import { preloaderDone } from "./preloader.js";
 
 const EXPO = [0.16, 1, 0.3, 1];
 const SOFT = [0.22, 1, 0.36, 1];
@@ -22,6 +24,10 @@ const BLOCK = {
   // petit rebond (stickers, pastilles)
   pop:   { from: { opacity: 0, transform: "scale(0.3) rotate(-14deg)" }, to: { opacity: 1, transform: "scale(1) rotate(0deg)" }, opts: () => ({ ...spring("pop") }) },
   // pivote sur son bord gauche, comme une page qu'on tourne
+  // le bandeau du hero entre en glissant et se remet à son angle (-1.6deg)
+  ribbon: { from: { opacity: 0, transform: "translateX(-18%) rotate(-5deg)" }, to: { opacity: 1, transform: "translateX(0%) rotate(-1.6deg)" }, opts: { duration: 1.5, ease: EXPO } },
+  // badge tamponné : arrive gros et de travers, se plaque à 7deg
+  stamp: { from: { opacity: 0, transform: "scale(2.6) rotate(-24deg)" }, to: { opacity: 1, transform: "scale(1) rotate(7deg)" }, opts: () => ({ ...spring("pop") }) },
   swing: { from: { opacity: 0, transform: "perspective(900px) rotateY(32deg) translateX(40px)" }, to: { opacity: 1, transform: "perspective(900px) rotateY(0deg) translateX(0px)" }, opts: { duration: 1.2, ease: EXPO }, origin: "0% 50%" },
 };
 
@@ -35,6 +41,8 @@ const TEXT = {
   rise:   { unit: "chars", mask: true, from: () => ({ transform: "translateY(110%)" }), to: { transform: "translateY(0%)" }, opts: (i) => ({ duration: 1, ease: EXPO, delay: i * 0.028 }) },
   // mots qui glissent de la droite en se redressant
   slide:  { unit: "words", from: () => ({ opacity: 0, transform: "translateX(1.4em) skewX(-14deg)" }), to: { opacity: 1, transform: "translateX(0em) skewX(0deg)" }, opts: (i) => ({ duration: 1.1, ease: EXPO, delay: i * 0.08 }) },
+  // lettres éparpillées qui se rassemblent (chaque lettre a sa propre trajectoire)
+  scatter: { unit: "chars", from: (i) => ({ opacity: 0, transform: `translate(${(((i * 37) % 11) - 5) * 0.35}em, ${(((i * 53) % 9) - 4) * 0.45}em) rotate(${(((i * 29) % 13) - 6) * 9}deg) scale(0.4)` }), to: { opacity: 1, transform: "translate(0em, 0em) rotate(0deg) scale(1)" }, opts: (i) => ({ ...spring("soft"), delay: i * 0.025 }) },
   // paragraphes : vague de mots
   words:  { unit: "words", from: () => ({ opacity: 0, transform: "translateY(0.7em)" }), to: { opacity: 1, transform: "translateY(0em)" }, opts: (i) => ({ duration: 0.9, ease: SOFT, delay: i * 0.02 }) },
   // gros chiffres : montent un par un avec un léger zoom et un rebond
@@ -87,7 +95,10 @@ function split(el, unit, mask) {
 }
 
 const set = (el, style) => Object.assign(el.style, style);
-const watch = (el, play) => inView(el, () => { play(); }, { amount: 0.2, margin: "0px 0px -6% 0px" });
+const watch = (el, play) => {
+  const start = () => inView(el, () => { play(); }, { amount: 0.2, margin: "0px 0px -6% 0px" });
+  if (el.dataset.rvAfter === "preloader") preloaderDone.then(start); else start();
+};
 
 export function initRevealsPlus() {
   const all = qsa("[data-rv], [data-rv-stagger]");
